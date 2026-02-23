@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const {
+    getTodos,
+    createTodo,
+    updateTodo,
+    toggleTodo,
+    deleteTodo
+} = require('../controllers/todoController');
+
+router.get('/', getTodos);
+router.post('/', createTodo);
+router.put('/:id', updateTodo);
+router.put('/:id/toggle', toggleTodo);
+router.delete('/:id', deleteTodo);
+
+module.exports = router;
